@@ -635,4 +635,7 @@ refreshLogin();
 // تسجيل service worker
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('service-worker.js').catch(() => {});
-    }
+    
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js', { scope: '/ali-pos/' }).catch(() => {});
+}

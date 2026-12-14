@@ -8,6 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q *.zip
+      - name: Fix Java target
+        run: |
+          sed -i 's/kotlinOptions { jvmTarget = "17" }/compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }\n    kotlinOptions { jvmTarget = "17" }/' ALI_POS/app/build.gradle.kts
+          grep -n "compileOptions" ALI_POS/app/build.gradle.kts
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

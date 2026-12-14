@@ -11,7 +11,10 @@ jobs:
       - name: Fix Java target
         run: |
           sed -i 's/kotlinOptions { jvmTarget = "17" }/compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }\n    kotlinOptions { jvmTarget = "17" }/' ALI_POS/app/build.gradle.kts
-          grep -n "compileOptions" ALI_POS/app/build.gradle.kts
+      - name: Fix card modifier
+        run: |
+          sed -i 's/^\( *\)Modifier\.fillMaxWidth(),$/\1modifier = Modifier.fillMaxWidth(),/' ALI_POS/app/src/main/java/com/alipos/app/MainActivity.kt
+          grep -n "modifier = Modifier.fillMaxWidth()," ALI_POS/app/src/main/java/com/alipos/app/MainActivity.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
